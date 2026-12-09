@@ -2037,7 +2037,165 @@
                 qtyDisplay.id = 'qty-' + id;
             }
         });
+
+        loadCsvPrices();
     });
+
+    function normalizePriceName(name) {
+        return String(name)
+            .toLowerCase()
+            .replace(/鈥檚/g, "'")
+            .replace(/[^a-z0-9]/g, '');
+    }
+
+    function parseCsv(text) {
+        const rows = [];
+        let row = [];
+        let value = '';
+        let quoted = false;
+
+        for (let i = 0; i < text.length; i++) {
+            const char = text[i];
+            if (char === '"') {
+                if (quoted && text[i + 1] === '"') {
+                    value += '"';
+                    i++;
+                } else {
+                    quoted = !quoted;
+                }
+            } else if (char === ',' && !quoted) {
+                row.push(value.trim());
+                value = '';
+            } else if ((char === '\n' || char === '\r') && !quoted) {
+                if (char === '\r' && text[i + 1] === '\n') i++;
+                row.push(value.trim());
+                if (row.some(cell => cell.length)) rows.push(row);
+                row = [];
+                value = '';
+            } else {
+                value += char;
+            }
+        }
+        row.push(value.trim());
+        if (row.some(cell => cell.length)) rows.push(row);
+        return rows;
+    }
+
+    async function loadCsvPrices() {
+        try {
+            const response = await fetch('./price.csv', { cache: 'no-store' });
+            if (!response.ok) throw new Error('Could not load price.csv');
+
+            const rows = parseCsv(await response.text());
+            const priceByName = new Map();
+
+            for (const row of rows) {
+                const name = row[0];
+                const price = Number.parseFloat(row[1]);
+                if (name && Number.isFinite(price)) {
+                    priceByName.set(normalizePriceName(name), price);
+                }
+            }
+
+            const aliases = {
+                "Dinner For Two (2A)": "Dinner for 2(A)",
+                "Dinner For Two (2B)": "Dinner for 2(B)",
+                "Dinner For Three (3A)": "Dinner for 3(A)",
+                "Dinner For Three (3B)": "Dinner for 3(B)",
+                "Dinner For Four (4A)": "Dinner for 4(A)",
+                "Dinner For Four (4B)": "Dinner for 4(B)",
+                "Dinner For Five": "Dinner for 5",
+                "Dinner For Six": "Dinner for 6",
+                "Special Dinner For Four": "Dinner for 4 Special",
+                "C1 Combination Dinner for One": "C1",
+                "C2 Combination Dinner for One": "C2",
+                "C3 Combination Dinner for One": "C3",
+                "C4 Combination Dinner for One": "C4",
+                "C5 Combination Dinner for One": "C5",
+                "C6 Combination Dinner for One": "C6",
+                "Crispy Chicken Wings w/Salted Pepper": "Chicken Wings w/ Salted Pepper",
+                "Deep Fried Crispy Wonton (12 Pieces)": "Deep Fried Crispy Pork Wonton(12)",
+                "Deep Fried Crab Meat Cheese Wonton (12 Pieces)": "Deep Fried Cheese Wonton(12)",
+                "BBQ Spareribs": "BBQ Spareribs(long)",
+                "Sui Mai (Pork)(4)": "SuiMai (4)",
+                "Shrimp Dumpling (Har Gao)(4)": "Shrimp Dumpling (4)",
+                "Wonton Soup (Small)": "Wonton Soup(Small)(Beef)",
+                "Wonton Soup (Large)": "Wonton Soup(Large)(Beef)",
+                "Chicken Noodle/Rice Soup (Small)": "Chicken Soup(Small)(Noodle)",
+                "Chicken Noodle/Rice Soup (Large)": "Chicken Soup(Large)(Noodle)",
+                "Hot and Sour Soup (Small)": "Hot & Sour Soup(S) (pork)",
+                "Hot and Sour Soup (Large)": "Hot & Sour Soup(L)(Pork)",
+                "BBQ Pork with Mixed Vegetables and Almonds Or Cashew Nuts": "BBQ Pork with MV+Almond",
+                "Beef with Mixed Vegetables and Almonds Or Cashew Nuts": "Beef with MV+Almond",
+                "Chicken with Mixed Vegetables and Almonds Or Cashew Nuts": "Chicken MV+Almond",
+                "Shrimp with Mixed Vegetables and Almonds Or Cashew Nuts": "Shrimp with MV+Almond",
+                "Mixed Vegetables & Almonds Or Cashew Nuts": "Mixed Vege +Almond",
+                "Sam See with Bean Sprout": "Samsee Bean Spout",
+                "Stir Fried Bak Choy": "Stired Fried Bak Choy",
+                "Stir Fried (or Steamed) Broccoli": "Stired Fried Broccoli",
+                "Stir Fried (or Steamed) Mixed Vegetables": "Stired Fried Mixed Vegetables",
+                "Ma-Po Tofu (Bean Curd with Pork)": "MaPo Tofu",
+                "Yung Chow Fried Rice": "Yung Zhou Fried Rice",
+                "House Special Fried Rice (L)": "House Special Fried Rice",
+                "Bean Sprout Fried Noodle with Soya Sauce": "Bean Spout Fried Noodle with Soya Sauce",
+                "Cantonese BBQ Pork Chow Mein": "Cantonese BBQ Chow Mein",
+                "Cantonese Vegetables Chow Mein": "Cantonese Vegetable Chow Mein",
+                "Pepsi": "Pesi",
+                "Nestle Ice Tea": "Nestea",
+                "Fuze Ice Tea": "Nestea",
+                "Sweet & Sour Spareribs with Tomato": "Sweet & Sour Spareribes with Tomato",
+                "Sweet & Sour Chicken with Pineapple": "Sweer & Sour Chicken with Pineapple",
+                "Sweet & Sour Shrimps": "Sweet and Sour Shrimp",
+                "Shrimp with Scrambled Egg": "Shrimp with Scambled Egg",
+                "Seafood with Deep Fried Bean Curd": "Seafood w/Deep Fried Bean Curd",
+                "Chicken with Mushroom (Moo Goo Gai Pan)": "Chicken with Mushroom",
+                "BBQ Pork with Snow Peas (in Season)": "BBQ Pork with Snow Peas",
+                "Beef with Snow Peas (in Season)": "Beef with Snow Peas",
+                "Chicken with Snow Peas (in Season)": "Chicken with Snow Peas",
+                "Shrimp with Snow Peas (in Season)": "Shrimp with Snow Peas",
+                "Vegetables Chop Suey": "Vege Chop Suey",
+                "Vegetables Egg Foo Yung": "Vege Egg Foo Yung"
+            };
+
+            document.querySelectorAll('.item-control').forEach(control => {
+                const originalName = control.dataset.name;
+                const csvName = aliases[originalName] || originalName;
+                let price = priceByName.get(normalizePriceName(csvName));
+
+                if (!price && originalName) {
+                    const normalizedOriginal = normalizePriceName(originalName);
+                    for (const [csvKey, csvPrice] of priceByName.entries()) {
+                        if (csvKey.includes(normalizedOriginal) || normalizedOriginal.includes(csvKey)) {
+                            price = csvPrice;
+                            break;
+                        }
+                    }
+                }
+
+                if (!Number.isFinite(price)) return;
+
+                control.dataset.price = price.toFixed(2);
+                const priceText = '$' + price.toFixed(2);
+                const comboRow = control.closest('.combo-row');
+                if (comboRow) {
+                    const bold = comboRow.querySelector('b');
+                    if (bold) bold.innerHTML = bold.innerHTML.replace(/\$[\d,.]+/, priceText);
+                } else {
+                    const priceCell = control.closest('.price-col');
+                    if (priceCell) {
+                        const textNode = priceCell.firstChild;
+                        if (textNode && textNode.nodeType === Node.TEXT_NODE) {
+                            textNode.textContent = priceText + ' ';
+                        } else {
+                            priceCell.insertBefore(document.createTextNode(priceText + ' '), control);
+                        }
+                    }
+                }
+            });
+        } catch (error) {
+            console.error(error);
+        }
+    }
 
     // Scroll to section
     document.querySelectorAll('.nav-btn').forEach(btn => {
