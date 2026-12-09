@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 菜品名称,价格
 Egg Roll,2.4
 Spring Roll,2.6
@@ -258,3 +259,265 @@ Shrimp with Scambled Egg,16.75
 Squid with Salted Pepper,19.25
 Shell Shrimp with Salted Pepper,19.25
 Sauce On The Side,0.5
+=======
+菜品名称,价格
+Egg Roll,2.4
+Spring Roll,2.6
+French Fries,7.00
+Chicken Wings w/ Salted Pepper,16.5
+Deep Fried Crispy Pork Wonton(12),14.00
+Deep Fried Cheese Wonton(12),15.25
+Crispy Chicken Wings,15.25
+Hot & Spicy Buffalo Chicken Wings,16.5
+Honey Garlic Chicken Wings,16.5
+Breaded Shrimp,16.5
+BBQ Pork Slices,16.5
+BBQ Spareribs(long),17.65
+SuiMai (4),7.50
+Shrimp Dumpling (4),7.50
+BBQ Pork Bun (3),7.50
+Pan Fried Pork Dumpling(6),11.00
+Wonton Soup(Large)(Beef),11.5
+Wonton Soup (Large)(Chicken),11.5
+Wonton Soup (Large)(BBQ Pork),11.5
+Wonton Soup (Small)(Beef),6.50
+Wonton Soup(Small)(Chicken),6.50
+Wonton Soup(Small)(BBQ pork),6.50
+Chicken Corn Soup(Large),11.5
+Chicken Corn Soup(Small),6.50
+Chicken Soup(Large)（Noodle）,11.5
+Chicken Soup(Large)(Rice),11.5
+Chicken Soup(Small)（Noodle),6.50
+Chicken Soup (Small)( Rice),6.50
+Mushroom Egg Drop Soup(Large),11.5
+Mushroom Egg Drop Soup(Small),6.50
+Hot & Sour Soup(L)（Pork),13.95
+Hot & Sour Soup(L)（Vegi),13.95
+Hot & Sour Soup(S) (pork),8.25
+Hot & Sour Soup(S)（Vegi ),8.25
+Seafood Tofu Soup(Large),16.50
+Seafood Tofu Soup(Small),10.25
+Consomme Soup(Large),6.0
+Consomme Soup(Small),4.35
+Sweet & Sour Chicken Balls,16.75
+Sweet & Sour Pork with Pineapple,15.25
+Sweer & Sour Chicken with Pineapple,15.25
+Sweet & Sour Spareribes with Tomato,15.25
+Sweet & Sour Platter,23.25
+Sweet & Sour Sauce,3.85
+Lemon Sauce,3.85
+Soy Sauce x 10,1
+Plum Sauce x 10,1
+Hot Sauce x 10,1
+Sweet & Sour Crispy Wonton Chips,8.95
+Sweet & Sour Crispy Wonton,15.25
+Sweet and Sour Shrimp,17.65
+Chicken Chop Suey,11.50
+Chicken Chow+Mein,11.50
+Beef Chop Suey,11.50
+Beef Chow+Mein,11.50
+BBQ Pork Chop Suey,11.50
+BBQ Pork Chow+Mein,11.50
+Vege Chop Suey,11.50
+Vege Chow+Mein,11.50
+Shrimp Chop Suey,13.25
+Shrimp Chow+Mein,13.25
+House Special Chop Suey,14.25
+House Special Chow+Mein,14.25
+Lemon Chicken,16.75
+Almond Soo Gai,17.85
+Orange Chicken,16.25
+Sesame Chicken,16.25
+General Tso's Chicken,16.25
+Szechuan Chicken,15.25
+Curry Chicken,15.25
+Kung Po Chicken with Peanuts,15.25
+Satay Chicken,15.25
+Chicken with Mixed Vegetables,15.25
+Chicken MV+Almond,16.5
+Chicken MV +CashewNut,16.5
+Chicken with Broccoli,15.25
+Chicken with Mushroom,15.25
+Chicken with Black Bean Sauce,15.25
+Chicken with Snow Peas,17.0
+Tai Dop Voy,17.0
+Black Pepper Chicken,15.25
+Chili Chicken( Dry),16.5
+Chilli Chicken (Gravy),16.5
+Honey Garlic Chicken,16.5
+Honey Garlic Crispy Beef,19.25
+Beef with Broccoli,15.75
+Beef with Black Bean Sauce,15.75
+Beef with Mixed Vegetables,15.75
+Beef with MV+Almond,17.00
+Beef with MV +Cashewnut,17.00
+Beef with Ginger and Green Onion,15.75
+Beef with Mushroom,15.75
+Satay Beef,15.75
+Curry Beef ,15.75
+Szechuan Beef,15.75
+Black Pepper Beef,15.75
+Orange Beef,19.25
+Samsee Bean Spout,15.75
+Beef with Snow Peas,17.85
+BBQ Pork with Broccoli,15.25
+BBQ Pork with Mixed Vegetables,15.25
+BBQ Pork with MV+Almond,16.50
+BBQ Pork with MV +Cashewnut,16.50
+BBQ Pork with Snow Peas,17.00
+Pork Chop with Salted Pepper,18.75
+Honey Garlic Spareribs,17
+Honey Garlic Sauce,3.85
+Shrimp with Black Bean Sauce,16.5
+Shrimp with Lobster Sauce,16.5
+Shrimp with Broccoli,16.5
+Shrimp with Mixed Vegetables,16.5
+Shrimp with MV+Almond,17.75
+Shrimp with MV+Cashewnut,17.75
+Shrimp with Mushroom,16.5
+Shrimp with Snow Peas,18.25
+Curry Squid,17.75
+Squid with Black Bean Sauce,17.75
+Szechuan Shrimp,17.75
+Curry Shrimp,17.75
+Chicken Egg Foo Yung,15.75
+Beef Egg Foo Yung,15.75
+BBQ Pork Egg Foo Yung,15.75
+Mushroom Egg Foo Yung,15.75
+Vege Egg Foo Yung,15.75
+Shrimp Egg Foo Yung,16.75
+House Special Egg Foo Yung,17.75
+Stired Fried Broccoli,11.95
+Steamed Broccoli,11.95
+Stired Fried Bak Choy,11.95
+Stired Fried Mixed Vegetables,11.95
+Steamed Mixed Vegetables,11.95
+Mixed Vege +Almond,13.50
+Mixed Vege +Cashewnut,13.50
+Braised Deep Fried Bean Curd,13.50
+MaPo Tofu,13.50
+Chicken Fried Rice,11.25
+Chicken Fried Rice (L),13.5
+Beef Fried Rice,11.25
+BBQ Pork Fried Rice,11.25
+Mixed Vegetables Fried Rice,11.25
+Mushroom Fried Rice,11.25
+Shrimp Fried Rice,12.95
+Yung Zhou Fried Rice,13.50
+ Curry Chicken Fried Rice,13.50
+Curry Beef  Fried Rice,13.50
+Curry Vegetables Fried Rice,13.50
+Curry Shrimp Fried Rice,14.25
+House Special Fried Rice,14.25
+Plain Fried Rice,10.25
+Steamed Rice,4.50
+Seafood Fried Rice,19.5
+Cantonese Chow Mein,16.95
+Cantonese Chicken Chow Mein,15.75
+Cantonese Beef Chow Mein,15.75
+Cantonese BBQ Chow Mein,15.75
+Cantonese Shrimp Chow Mein,16.95
+Cantonese Vegetable Chow Mein,15.75
+Bean Spout Fried Noodle with Soya Sauce,16.95
+Beef Fried Rice Noodle,17.25
+Chicken Fried Rice Noodle,17.25
+Beef with Black Bean Sauce Fried Rice Noodle,17.25
+Singapore Spicy Fried Vermicelli,16.95
+House Special Fried Vermicelli,16.95
+Chicken Pad Thai,15.5
+Beef Pad Thai,15.5
+BBQ Pork Pad Thai,15.5
+Shrimp Pad Thai,16.5
+Vegetables Pad Thai,14.5
+House Special Pad Thai,16.5
+Chicken ShangHai Noodle,15.5
+Beef ShangHai Noodle,15.5
+BBQ Pork ShangHai Noodle,15.5
+Vegetables ShangHai Noodle,14.5
+Shrimp ShangHai Noodle,16.5
+House Special ShangHai Noodle,16.5
+Cantonese Lo Mein,16.95
+Chicken Lo Mein,15.75
+Beef Lo Mein,15.75
+BBQ Pork Lo Mein,15.75
+Shrimp Lo Mein,16.95
+Vegetables Lo Mein,15.75
+Plain Lo Mein,10.25
+Szechuan Lo Mein,16.95
+Curry Chicken Lo Mein,16.95
+Curry Beef Lo Mein,16.95
+Free 3 Egg Rolls,0
+Free 3 Spring Rolls,0
+Free Sweet & Sour Pork,0
+Free Sweet & Sour Chicken,0
+Free Seasame Chicken,0
+Free General Tso's Chicken,0
+Substitution Adjustment,1
+Chinese Tea,2.5
+Coke,2.2
+Diet Coke,2.2
+Pesi,2.2
+Nestea,2.4
+RootBeer,2.2
+Orange Pop,2.2
+Ginger Ale,2.2
+Spring Water,2.2
+Canadian,4.5
+Coors Light,4.5
+Budweiser,4.5
+Grape Wine,6
+Wodka（1 shot）,5
+Whisky（1 shot）,5
+Heineken,5.5
+Corona,5.5
+C1,15.5
+Dinner for One No.2,14.5
+Dinner for One No.3,14.5
+Dinner for One No.4,14.5
+Dinner for One No.5,14.5
+Dinner for One No.6,14.5
+Delivery Fee 10,10
+Delivery Fee 12,12
+Delivery Fee 14,14
+Delivery Fee 16,16
+Dinner for two,44.99
+Dinner for Three,62.99
+Dinner for Four,79.99
+Dinner for Five,96.99
+Dinner for Six,113.99
+Delivery Fee 6,6
+Delivery Fee 7,7
+Delivery Fee 8,8
+Dinner for 2(A),36.99
+Dinner for 2(B),37.99
+Dinner for 3(A),51.99
+Dinner for 3(B),53.99
+Dinner for 4(A),66.99
+Dinner for 4(B),69.99
+Dinner for 5,83.99
+Dinner for 6,98.99
+Dinner for 4 Special,55.99
+Dinner for 4 Special( Delivery),66.99
+Lunch No.1,11
+Lunch No.2,11
+Lunch No.3,11
+Lunch No.4,11
+Party 1,0
+Party 2,0
+Party 3,0
+Party 4,0
+Party 5,0
+Party 6,0
+Party 7,0
+Party 8,0
+Seafood Tai Dop Voy,24.5
+Seafood Chow Mein,24.5
+Szechuan Seafood ,24.5
+Shrimp with Salted Pepper,24.5
+Eggplant with Minced Pork,16.75
+Seafood w/Deep Fried Bean Curd,20
+Shrimp with Scambled Egg,16.75
+Squid with Salted Pepper,19.25
+Shell Shrimp with Salted Pepper,19.25
+Sauce On The Side,0.5
+>>>>>>> be9c21db8b8d6131a580aec0038ae24b6c06010a

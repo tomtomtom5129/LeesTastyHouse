@@ -2041,61 +2041,68 @@
         loadCsvPrices();
     });
 
-    function normalizePriceName(name) {
-        return String(name)
+    function normalizePriceName(value) {
+        return (value || '')
+            .replace(/&/g, ' and ')
+            .replace(/\+/g, ' ')
             .toLowerCase()
-            .replace(/鈥檚/g, "'")
             .replace(/[^a-z0-9]/g, '');
     }
 
-    function parseCsv(text) {
+    function parsePriceCsv(text) {
         const rows = [];
         let row = [];
-        let value = '';
+        let field = '';
         let quoted = false;
 
         for (let i = 0; i < text.length; i++) {
             const char = text[i];
+
             if (char === '"') {
-                if (quoted && text[i + 1] === '"') {
-                    value += '"';
-                    i++;
-                } else {
-                    quoted = !quoted;
-                }
+                quoted = !quoted;
             } else if (char === ',' && !quoted) {
-                row.push(value.trim());
-                value = '';
+                row.push(field);
+                field = '';
             } else if ((char === '\n' || char === '\r') && !quoted) {
                 if (char === '\r' && text[i + 1] === '\n') i++;
-                row.push(value.trim());
-                if (row.some(cell => cell.length)) rows.push(row);
+                row.push(field);
+                if (row.some(value => value.trim())) rows.push(row);
                 row = [];
-                value = '';
+                field = '';
             } else {
-                value += char;
+                field += char;
             }
         }
-        row.push(value.trim());
-        if (row.some(cell => cell.length)) rows.push(row);
+
+        row.push(field);
+        if (row.some(value => value.trim())) rows.push(row);
         return rows;
     }
 
     async function loadCsvPrices() {
         try {
             const response = await fetch('./price.csv', { cache: 'no-store' });
-            if (!response.ok) throw new Error('Could not load price.csv');
+            if (!response.ok) throw new Error('Unable to load price.csv');
 
-            const rows = parseCsv(await response.text());
-            const priceByName = new Map();
-
-            for (const row of rows) {
-                const name = row[0];
-                const price = Number.parseFloat(row[1]);
-                if (name && Number.isFinite(price)) {
-                    priceByName.set(normalizePriceName(name), price);
-                }
+            const buffer = await response.arrayBuffer();
+            let text;
+            try {
+                text = new TextDecoder('gb18030').decode(buffer);
+            } catch (e) {
+                text = new TextDecoder('utf-8').decode(buffer);
             }
+
+            const rows = parsePriceCsv(text);
+            const priceMap = new Map();
+
+            rows.slice(1).forEach(row => {
+                if (row.length < 2) return;
+                const name = row[0].trim();
+                const price = parseFloat(row[1].trim());
+                if (name && Number.isFinite(price)) {
+                    priceMap.set(normalizePriceName(name), price);
+                }
+            });
 
             const aliases = {
                 "Dinner For Two (2A)": "Dinner for 2(A)",
@@ -2158,42 +2165,50 @@
             };
 
             document.querySelectorAll('.item-control').forEach(control => {
-                const originalName = control.dataset.name;
-                const csvName = aliases[originalName] || originalName;
-                let price = priceByName.get(normalizePriceName(csvName));
+                const id = control.dataset.id;
+                const name = control.dataset.name;
+                const csvName = aliases[name] || name;
+                const keys = [
+                    normalizePriceName(csvName),
+                    normalizePriceName(name),
+                    normalizePriceName(name.replace(/\b[A-Za-z]+\b$/g, '').trim())
+                ];
 
-                if (!price && originalName) {
-                    const normalizedOriginal = normalizePriceName(originalName);
-                    for (const [csvKey, csvPrice] of priceByName.entries()) {
-                        if (csvKey.includes(normalizedOriginal) || normalizedOriginal.includes(csvKey)) {
-                            price = csvPrice;
-                            break;
-                        }
+                let price;
+                for (const key of keys) {
+                    if (key && priceMap.has(key)) {
+                        price = priceMap.get(key);
+                        break;
                     }
+                }
+
+                if (!Number.isFinite(price) && priceMap.has(normalizePriceName(id))) {
+                    price = priceMap.get(normalizePriceName(id));
                 }
 
                 if (!Number.isFinite(price)) return;
 
                 control.dataset.price = price.toFixed(2);
-                const priceText = '$' + price.toFixed(2);
-                const comboRow = control.closest('.combo-row');
-                if (comboRow) {
-                    const bold = comboRow.querySelector('b');
-                    if (bold) bold.innerHTML = bold.innerHTML.replace(/\$[\d,.]+/, priceText);
-                } else {
-                    const priceCell = control.closest('.price-col');
-                    if (priceCell) {
-                        const textNode = priceCell.firstChild;
-                        if (textNode && textNode.nodeType === Node.TEXT_NODE) {
-                            textNode.textContent = priceText + ' ';
-                        } else {
-                            priceCell.insertBefore(document.createTextNode(priceText + ' '), control);
-                        }
+                control.dataset.csvPrice = 'true';
+                const priceCol = control.closest('.price-col');
+                if (priceCol) {
+                    const textNode = Array.from(priceCol.childNodes).find(node => node.nodeType === Node.TEXT_NODE);
+                    if (textNode) {
+                        textNode.textContent = `$${price.toFixed(2)} `;
+                    } else {
+                        priceCol.prepend(document.createTextNode(`$${price.toFixed(2)} `));
                     }
                 }
+
+                const comboLabel = control.closest('.combo-row')?.querySelector('b');
+                if (comboLabel) {
+                    comboLabel.textContent = comboLabel.textContent.replace(/\s-\s*\$[\d.]+$/, ` - $${price.toFixed(2)}`);
+                }
             });
+
+            updateCart();
         } catch (error) {
-            console.error(error);
+            console.warn(error.message);
         }
     }
 
